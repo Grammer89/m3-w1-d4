@@ -9,6 +9,7 @@ public class MoveSquare : MonoBehaviour
     [SerializeField] float maxDistance;
     Rigidbody2D _rb;
     private Vector2 startPosition = new Vector2(1, 1);
+    private float lengthVettInitial;
     // Start is called before the first frame update
     void Start()
     {
@@ -18,6 +19,9 @@ public class MoveSquare : MonoBehaviour
             _rb = GetComponent<Rigidbody2D>();
         }
 
+        lengthVettInitial = Mathf.Sqrt(Vector2.SqrMagnitude(startPosition));
+        Debug.Log("Lunghezza calcolata a mano: " + (lengthVettInitial));
+        _rb.position = startPosition;
 
     }
 
@@ -41,13 +45,18 @@ public class MoveSquare : MonoBehaviour
         _rb.gravityScale = 0;
         //Check distanza tra _rb.position e maxDistance
         //Determiniamo le distanze dei due vettori singolarmente
-        float lengthVettInitial = Mathf.Sqrt(Vector2.SqrMagnitude(startPosition));
+
         float lengthVettActual = Mathf.Sqrt(Vector2.SqrMagnitude(_rb.position));
-        if (lengthVettInitial + lengthVettActual < maxDistance)
+
+        Debug.Log("Lunghezza calcolata a mano: " + (Mathf.Abs(lengthVettInitial - lengthVettActual)));
+        Debug.Log("Lunghezza calcolata col vector2: " + Vector2.Distance(_rb.position, startPosition));
+
+        if (Mathf.Abs(lengthVettInitial - lengthVettActual) < maxDistance)
         {
             _rb.MovePosition(_rb.position + vector * (speed * Time.deltaTime));
         }
         else
         { _rb.MovePosition(startPosition + vector * (speed * Time.deltaTime)); }
+
     }
 }
